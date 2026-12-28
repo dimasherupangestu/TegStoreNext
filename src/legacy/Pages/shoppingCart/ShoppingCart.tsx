@@ -1,4 +1,4 @@
-import { Box, Button, Center, Input, Text } from "@chakra-ui/react";
+import { Box, Button, Center, Flex, Grid, Input, Text } from "@chakra-ui/react";
 import { Layout } from "../../Layout";
 import { GoHome } from "react-icons/go";
 import { IoIosArrowForward } from "react-icons/io";
@@ -26,10 +26,10 @@ export const ShoppingCart = () => {
   };
 
   return (
-    <Box w={"100%"} h={"100%"} maxH={"100vh"}>
+    <Box w="100%" minH="100vh">
       <Layout>
-        <Box p={3} display={"flex"} bg={"#F8F8F8"}>
-          <Center ml={"120px"}>
+        <Box p={3} display="flex" bg="#F8F8F8">
+          <Center w={{ base: "92%", md: "90%", lg: "80%" }} mx="auto" justifyContent="flex-start">
             <GoHome fontSize={"21px"} />
             <Text ml={1} mr={2}>Home</Text>
             <IoIosArrowForward fontSize={"19px"} />
@@ -37,16 +37,24 @@ export const ShoppingCart = () => {
           </Center>
         </Box>
 
-        <Box justifyContent={"center"} alignItems={"center"} display={"flex"} p={"5px"}>
-          <Box mt={"50px"} height={"100%"} width={"70%"}>
-            <Box display={"flex"} textAlign={"start"} boxShadow={"0 0 1px;"} p={"15px"}>
-              <Text ml={"50px"}>Product</Text>
-              <Text ml={"5rem"}>Price</Text>
-              <Text ml={"5rem"}>Size</Text>
-              <Text ml={"5rem"}>Color</Text>
-              <Text ml={"5rem"}>Quantity</Text>
-              <Text ml={"5rem"}>Subtotal</Text>
-            </Box>
+        <Box w={{ base: "92%", md: "90%", lg: "80%" }} mx="auto" mt={{ base: 6, md: 12 }}>
+          <Box>
+            <Grid
+              display={{ base: "none", md: "grid" }}
+              templateColumns="minmax(160px, 2fr) minmax(70px, 1fr) minmax(70px, 0.8fr) minmax(70px, 0.8fr) minmax(120px, 1.3fr) minmax(90px, 1fr) 40px"
+              gap={2}
+              textAlign="center"
+              boxShadow="0 0 1px"
+              p={4}
+            >
+              <Text textAlign="left">Product</Text>
+              <Text>Price</Text>
+              <Text>Size</Text>
+              <Text>Color</Text>
+              <Text>Quantity</Text>
+              <Text>Subtotal</Text>
+              <Text />
+            </Grid>
             {products.map((item) => (
               <CartCard
                 key={item.products.id}
@@ -67,13 +75,25 @@ export const ShoppingCart = () => {
               />
             ))}
           </Box>
-        </Box>
 
-        <Box justifyContent={"center"} alignItems={"center"} display={"flex"}>
-          <Box marginLeft={"100px"} marginRight={"100px"} mt={"50px"} height={"100%"} width={"70%"} display={"flex"}>
-            <Input placeholder='Coupon Code' width={"250px"} mr={5} />
-            <Button bg={"brand.primary"}>Apply Coupon</Button>
-            <Box border={"1px"} width={"50%"} p={5} ml={"100px"} borderRadius={5}>
+          <Flex
+            mt={{ base: 6, md: 10 }}
+            mb={10}
+            direction={{ base: "column", lg: "row" }}
+            align={{ base: "stretch", lg: "flex-start" }}
+            justify="space-between"
+            gap={6}
+          >
+            <Flex
+              direction={{ base: "column", sm: "row" }}
+              gap={3}
+              w={{ base: "100%", lg: "auto" }}
+              align={{ base: "stretch", sm: "center" }}
+            >
+              <Input placeholder="Coupon Code" w={{ base: "100%", sm: "250px" }} />
+              <Button bg="brand.primary" color="white" flexShrink={0} w={{ base: "100%", sm: "auto" }}>Apply Coupon</Button>
+            </Flex>
+            <Box border="1px" w={{ base: "100%", lg: "48%" }} p={{ base: 4, md: 5 }} borderRadius={5}>
               <Text fontSize={"large"} mb={2}>Cart Total</Text>
               <Box borderBottom={"1px"} display={"flex"} justifyContent={"space-between"} mt={2} mb={1} paddingBottom={1}>
                 <Text>Subtotal:</Text>
@@ -84,10 +104,10 @@ export const ShoppingCart = () => {
                 <Text>Rp {total}</Text>
               </Box>
               <Box display={"flex"} justifyContent={"center"} mt={5} onClick={() => navigate("/checkout")}> 
-                <Button bg={"brand.primary"}>Proceed To Checkout</Button>
+                <Button bg="brand.primary" color="white" w={{ base: "100%", sm: "auto" }}>Proceed To Checkout</Button>
               </Box>
             </Box>
-          </Box>
+          </Flex>
         </Box>
       </Layout>
     </Box>

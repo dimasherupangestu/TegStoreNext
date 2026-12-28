@@ -15,8 +15,10 @@ const TotalPayment = () => {
       flexDirection="column"
       gap={2}
       textAlign="right"
-      width={{ base: "100%", md: "30%" }}
-      m={{ base: "auto", md: "auto 0 0 70%" }}
+      width="100%"
+      maxW="420px"
+      alignSelf="flex-end"
+      mt={{ base: 4, md: 0 }}
       position="relative"
     >
       <Flex justifyContent="space-between">
@@ -38,8 +40,8 @@ const TotalPayment = () => {
       <Button
         bg={"#00AA5B"}
         borderRadius={10}
-        w={"80%"}
-        m={"auto"}
+        w="100%"
+        m="0"
         mt={10}
         onClick={pay}
         isLoading={isLoading}

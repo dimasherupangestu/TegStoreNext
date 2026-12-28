@@ -19,8 +19,8 @@ const Checkout = () => {
     return (
         <>  
             <Layout>
-                <Box w={"80%"} mx={"auto"} mt={10}>
-                    <Text fontSize={"1.5rem"} fontWeight={700} textAlign={{ base: "center", md: "left"}}>Your Product Ordered</Text>
+                <Box w={{ base: "92%", md: "90%", lg: "80%" }} mx="auto" mt={{ base: 6, md: 10 }} mb={10}>
+                    <Text fontSize={{ base: "xl", md: "1.5rem" }} fontWeight={700} textAlign={{ base: "center", md: "left"}}>Your Product Ordered</Text>
                     <Box mt={10}>
                         <Product />
                     </Box>

@@ -71,13 +71,14 @@ const toast = useToast()
     });
 
   return (
-    <Box as="nav" w={"100%"} h={"5rem"} bg={"brand.primary"}>
+    <Box as="nav" w="100%" bg="brand.primary">
       <Box
-        w={"80%"}
-        pt={"0.4rem"}
+        w={{ base: "92%", md: "90%", lg: "80%" }}
+        pt="0.4rem"
         mx={"auto"}
-        display={"flex"}
         justifyContent={"space-between"}
+        alignItems="center"
+        display={{ base: "none", md: "flex" }}
       >
         <Text fontSize={"0.6rem"} color={"white"}>
           Welcome to E-Commerce Tags Store
@@ -102,21 +103,28 @@ const toast = useToast()
           </HStack>
         </Box>
       </Box>
-      <Box w={"80%"} mx={"auto"} mt={1} px={2}>
+      <Box w={{ base: "92%", md: "90%", lg: "80%" }} mx="auto" py={{ base: 2, md: 1 }} px={{ base: 0, md: 2 }}>
         <Box
           display={"flex"}
           justifyContent={"space-between"}
           alignItems={"center"}
+          flexWrap={{ base: "wrap", md: "nowrap" }}
+          rowGap={2}
+          columnGap={{ base: 0, md: 4 }}
         >
-          <Box onClick={() => navigate("/")}>
+          <Box onClick={() => navigate("/")} order={1} flexShrink={0}>
             <Image
               src="/Img/logo.png"
               alt="logo"
-              w={"10rem"}
+              w={{ base: "7.5rem", sm: "8.5rem", md: "10rem" }}
               h={"2rem"}
             />
           </Box>
-          <Box width={"60%"}>
+          <Box
+            width={{ base: "100%", md: "45%", lg: "60%" }}
+            order={{ base: 3, md: 2 }}
+            flexShrink={0}
+          >
             <InputGroup>
               <Input
                 name="query"
@@ -138,8 +146,15 @@ const toast = useToast()
               </InputRightElement>
             </InputGroup>
           </Box>
-          <Box w={"10rem"} display={"flex"} alignItems={"center"}>
-            <Box color={"white"} mr={3} _hover={{ cursor: "pointer" }} onClick={handleCart} pos={"relative"}>
+          <Box
+            w={{ base: "auto", md: "10rem" }}
+            display="flex"
+            alignItems="center"
+            justifyContent="flex-end"
+            order={{ base: 2, md: 3 }}
+            flex={1}
+          >
+            <Box color={"white"} mr={{ base: 2, md: 3 }} _hover={{ cursor: "pointer" }} onClick={handleCart} pos={"relative"}>
               <LuShoppingCart size={23} />
              {keranjangId > 0 && (<Center pos={"absolute"} top={-2} left={4} bg={"#fefefe"} color={"#00AA5B"}
                w={'1.1rem'} h={'1.1rem'} textAlign={'center'} mx={'auto'} fontSize={'0.6rem'} borderRadius={"100%"}>
@@ -177,7 +192,7 @@ const toast = useToast()
                       color={"brand.primary"}
                       border={"1px solid brand.secondary"}
                       borderRadius={"0.3rem"}
-                      w={"4rem"}
+                      w={{ base: "3.5rem", md: "4rem" }}
                       h={"1.6rem"}
                       fontSize={"0.7rem"}
                     >
@@ -189,7 +204,7 @@ const toast = useToast()
                       color={"#fff"}
                       border={"1px solid #FFF"}
                       borderRadius={"0.3rem"}
-                      w={"4rem"}
+                      w={{ base: "3.8rem", md: "4rem" }}
                       h={"1.6rem"}
                       fontSize={"0.7rem"}
                     >

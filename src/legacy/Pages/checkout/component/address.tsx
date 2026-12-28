@@ -23,10 +23,10 @@ const Address = () => {
                     Your Address
                 </Text>       
             </Flex>
-            <Box mt={5} border={"0px solid grey"}p={5} bgColor={"#f0f0f0"} borderRadius={"10px"}>
-                <Flex justifyContent={"space-between"} alignItems={"center"}>
-                    <Text>{user?.full_name} | (+62){user?.phone_number}</Text>
-                    <Button colorScheme={"whatsapp"} onClick={() => navigate('/user')}>Edit</Button>
+            <Box mt={5} p={{ base: 3, md: 5 }} bgColor={"#f0f0f0"} borderRadius={"10px"}>
+                <Flex justifyContent={"space-between"} alignItems={{ base: "flex-start", md: "center" }} direction={{ base: "column", sm: "row" }} gap={3}>
+                    <Text minW={0} overflowWrap="anywhere">{user?.full_name} | (+62){user?.phone_number}</Text>
+                    <Button colorScheme={"whatsapp"} onClick={() => navigate('/user')} flexShrink={0}>Edit</Button>
                 </Flex>
                 <Divider orientation='horizontal' mt={2} mb={4}
                 css={{
@@ -35,7 +35,7 @@ const Address = () => {
                     fontWeight: "bold"
                 }}
                 />
-                <Text>{user?.street} | Kode Pos : {user?.postal_code} | {user?.city} | {user?.province} | {user?.country}</Text>
+                <Text overflowWrap="anywhere">{user?.street} | Kode Pos : {user?.postal_code} | {user?.city} | {user?.province} | {user?.country}</Text>
             </Box>
         </Box>
     )

@@ -10,7 +10,8 @@ const Product = () => {
         <Box>
             {/* Header */}
             <Grid 
-                templateColumns="2fr 1fr 1fr 1fr" 
+                display={{ base: "none", md: "grid" }}
+                templateColumns="minmax(0, 2fr) repeat(3, minmax(0, 1fr))"
                 gap={4} 
                 mb={4} 
                 p={4} 
@@ -25,25 +26,28 @@ const Product = () => {
             </Grid>
             
             {/* Product List */}
-            <Box border="1px solid #ddd" p={4}>
+            <Box border="1px solid #ddd" p={{ base: 3, md: 4 }}>
                 {products.map((item) => (
                     <Grid
                         key={item.products.id}
-                        templateColumns="2fr 1fr 1fr 1fr"
-                        gap={4}
+                        templateColumns={{ base: "minmax(0, 1fr) minmax(0, 1fr)", md: "minmax(0, 2fr) repeat(3, minmax(0, 1fr))" }}
+                        templateAreas={{ base: '"product product" "unit quantity" "total total"', md: '"product unit quantity total"' }}
+                        gap={{ base: 3, md: 4 }}
                         alignItems="center"
-                        mb={4}
+                        mb={{ base: 5, md: 4 }}
                     >
                         {/* Product Details */}
-                        <Flex alignItems="center" gap={4}>
+                        <Flex gridArea="product" alignItems="center" gap={{ base: 3, md: 4 }} minW={0}>
                             <Image
                                 src={item.products.image![0]}
-                                width={70}
-                                height={70}
+                                width={{ base: 56, md: 70 }}
+                                height={{ base: 56, md: 70 }}
+                                objectFit="cover"
+                                flexShrink={0}
                                 alt="Product Image"
                             />
-                            <Box>
-                                <Text fontSize="md">{item.products.product_name}</Text>
+                            <Box minW={0}>
+                                <Text fontSize="md" overflowWrap="anywhere">{item.products.product_name}</Text>
                                 <Text fontSize="sm">Size: {item.selectedSize}</Text>
                                 <Text fontSize="sm">Color: {item.selectedColor}</Text>
                                 <Text fontSize="sm">Weight: {item.products.weight! * item.quantity}</Text>
@@ -51,13 +55,22 @@ const Product = () => {
                         </Flex>
                         
                         {/* Unit Price */}
-                        <Text textAlign="center">Rp {item.products.price}</Text>
+                        <Box gridArea="unit" display="flex" justifyContent={{ base: "space-between", md: "center" }} gap={2}>
+                            <Text display={{ base: "block", md: "none" }} fontSize="xs" color="gray.600">Unit price</Text>
+                            <Text textAlign="center">Rp {item.products.price}</Text>
+                        </Box>
                         
                         {/* Quantity */}
-                        <Text textAlign="center">{item.quantity}</Text>
+                        <Box gridArea="quantity" display="flex" justifyContent={{ base: "space-between", md: "center" }} gap={2}>
+                            <Text display={{ base: "block", md: "none" }} fontSize="xs" color="gray.600">Quantity</Text>
+                            <Text textAlign="center">{item.quantity}</Text>
+                        </Box>
                         
                         {/* Total */}
-                        <Text textAlign="center">Rp {item.sub_total}</Text>
+                        <Box gridArea="total" display="flex" justifyContent={{ base: "space-between", md: "center" }} gap={2}>
+                            <Text display={{ base: "block", md: "none" }} fontSize="xs" color="gray.600">Total</Text>
+                            <Text textAlign="center">Rp {item.sub_total}</Text>
+                        </Box>
                     </Grid>
                 ))}
                 

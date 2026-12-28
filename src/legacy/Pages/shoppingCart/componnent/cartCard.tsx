@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Box, Button, Center, Image, Input, Select, Text } from "@chakra-ui/react";
+import { Box, Button, Grid, Image, Input, Select, Text } from "@chakra-ui/react";
 import { useState } from "react";
 import { MdDelete } from "react-icons/md";
 import { useAsyncAction } from "../../../hooks/useAsyncAction";
@@ -46,59 +46,120 @@ export const CartCard = (props: any) => {
   };
 
   return (
-    <Box mt={5} padding={1} display={"flex"} boxShadow={"0 0 2px;"} p={2} border={"0px"} w={"100%"}>
-      <Center width={{base : '100%', md : '100%', lg : 'auto', xl : 'auto'}}>
-        <Box width={"200px"} display={"flex"} alignItems={"center"}>
-          <Image
-            src={props.image}
-            width={"80px"}
-            height={"80px"}
-            ml={"20px"}
-          />
-          <Text flex="1" ml={2} fontSize={'0.8rem'}>
-            {props.name}
-          </Text>
-        </Box>
-        <Box width={"150px"} display={"flex"} >
-          <Text>Rp {props.price}</Text>
-        </Box>
-        <Box width={"4rem"} display={"flex"} ml={-10}>
-          <Select value={props.size} onChange={handleSizeChange} isDisabled={isLoading}>
-            {props.sizes.map((size: string) => (
-              <option key={size} value={size}>
-                {size}
-              </option>
-            ))}
-          </Select>
-        </Box>
-        <Box width={"5rem"} display={"flex"} mx={4} mr={5}>
-          <Select value={props.color} onChange={handleColorChange} isDisabled={isLoading}>
-            {props.colors.map((color: string) => (
-              <option key={color} value={color}>
-                {color}
-              </option>
-            ))}
-          </Select>
-        </Box>
-        <Box display={"flex"} alignItems={"center"} m={5}>
-          <Button onClick={handleDecrease} isLoading={isLoading} isDisabled={isLoading || quantity <= 1}>-</Button>
+    <Grid
+      mt={{ base: 3, md: 0 }}
+      w="100%"
+      p={{ base: 3, md: 2 }}
+      boxShadow="0 0 2px"
+      alignItems="center"
+      gap={{ base: 3, md: 2 }}
+      templateColumns={{
+        base: "minmax(0, 1fr) minmax(0, 1fr)",
+        md: "minmax(160px, 2fr) minmax(70px, 1fr) minmax(70px, 0.8fr) minmax(70px, 0.8fr) minmax(120px, 1.3fr) minmax(90px, 1fr) 40px",
+      }}
+      templateAreas={{
+        base: '"product product" "price size" "color quantity" "subtotal remove"',
+        md: '"product price size color quantity subtotal remove"',
+      }}
+    >
+      <Box gridArea="product" display="flex" alignItems="center" minW={0}>
+        <Image
+          src={props.image}
+          width={{ base: "60px", md: "80px" }}
+          height={{ base: "60px", md: "80px" }}
+          objectFit="cover"
+          flexShrink={0}
+        />
+        <Text minW={0} ml={2} fontSize={{ base: "sm", md: "0.8rem" }} overflowWrap="anywhere">
+          {props.name}
+        </Text>
+      </Box>
+      <Box
+        gridArea="price"
+        display="flex"
+        justifyContent={{ base: "space-between", md: "center" }}
+        alignItems="center"
+      >
+        <Text display={{ base: "block", md: "none" }} fontSize="xs" color="gray.600">Price</Text>
+        <Text fontSize="sm">Rp {props.price}</Text>
+      </Box>
+      <Box
+        gridArea="size"
+        display="flex"
+        flexDirection={{ base: "column", md: "row" }}
+        gap={1}
+        alignItems={{ base: "stretch", md: "center" }}
+      >
+        <Text display={{ base: "block", md: "none" }} fontSize="xs" color="gray.600">Size</Text>
+        <Select size="sm" value={props.size} onChange={handleSizeChange} isDisabled={isLoading}>
+          {props.sizes.map((size: string) => (
+            <option key={size} value={size}>
+              {size}
+            </option>
+          ))}
+        </Select>
+      </Box>
+      <Box
+        gridArea="color"
+        display="flex"
+        flexDirection={{ base: "column", md: "row" }}
+        gap={1}
+        alignItems={{ base: "stretch", md: "center" }}
+      >
+        <Text display={{ base: "block", md: "none" }} fontSize="xs" color="gray.600">Color</Text>
+        <Select size="sm" value={props.color} onChange={handleColorChange} isDisabled={isLoading}>
+          {props.colors.map((color: string) => (
+            <option key={color} value={color}>
+              {color}
+            </option>
+          ))}
+        </Select>
+      </Box>
+      <Box
+        gridArea="quantity"
+        display="flex"
+        flexDirection={{ base: "column", md: "row" }}
+        gap={1}
+        alignItems={{ base: "stretch", md: "center" }}
+        justifyContent="center"
+      >
+        <Text display={{ base: "block", md: "none" }} fontSize="xs" color="gray.600">Quantity</Text>
+        <Box display="flex" alignItems="center" justifyContent={{ base: "flex-end", md: "center" }}>
+          <Button size="sm" onClick={handleDecrease} isLoading={isLoading} isDisabled={isLoading || quantity <= 1}>-</Button>
           <Input
             value={quantity}
             onChange={handleQuantityChange}
             isDisabled={isLoading}
-            w={"45px"}
+            type="number"
+            min={1}
+            w="48px"
             ml={1}
             mr={1}
+            size="sm"
           />
-          <Button onClick={handleIncrease} isLoading={isLoading} isDisabled={isLoading}>+</Button>
+          <Button size="sm" onClick={handleIncrease} isLoading={isLoading} isDisabled={isLoading}>+</Button>
         </Box>
-        <Text flex={"1 0 0"} ml={2} mx={2}>
-          Rp {props.sub_total}
-        </Text>
-        <Button colorScheme="red" mx={5} onClick={handleRemove} ml="auto" isLoading={isLoading} isDisabled={isLoading}>
-          <MdDelete />
-        </Button>
-      </Center>
-    </Box>
+      </Box>
+      <Box
+        gridArea="subtotal"
+        display="flex"
+        justifyContent={{ base: "space-between", md: "center" }}
+        alignItems="center"
+      >
+        <Text display={{ base: "block", md: "none" }} fontSize="xs" color="gray.600">Subtotal</Text>
+        <Text fontSize="sm">Rp {props.sub_total}</Text>
+      </Box>
+      <Button
+        gridArea="remove"
+        colorScheme="red"
+        size="sm"
+        onClick={handleRemove}
+        justifySelf={{ base: "end", md: "center" }}
+        isLoading={isLoading}
+        isDisabled={isLoading}
+      >
+        <MdDelete />
+      </Button>
+    </Grid>
   );
 };
