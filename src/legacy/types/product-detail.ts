@@ -6,7 +6,7 @@ export interface IProductDetail {
     price?: number;
     color?: string[];
     size?: string[];
-    image?: string;
+    image?: string[];
     rating?: number;
     sales?: number;
     category_id?: number;

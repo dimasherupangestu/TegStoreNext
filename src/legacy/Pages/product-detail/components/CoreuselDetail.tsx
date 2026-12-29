@@ -35,8 +35,8 @@ function NextArrow(props: ICorousel) {
 }
 
 export const CoreuselDetail = () => {
-  const { productId } = useParams();
-  const { productSimilarData } = useProductDetail(productId as string);
+  const { productId } = useParams<{ productId: string }>();
+  const { productSimilarData } = useProductDetail(Number(productId));
 
   const settings = {
     dots: true,
